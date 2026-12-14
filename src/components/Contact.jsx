@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Copy, Check, ArrowUpRight, Github, Linkedin, Phone, FileText, Mail } from "lucide-react";
+import { Copy, Check, ArrowUpRight, Github, Linkedin, FileText, Mail } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 import { useToast } from "@/components/ui/toast";
 import InteractivePile from "@/components/InteractivePile";
@@ -16,34 +16,35 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-12 sm:py-20">
-      <div className="mb-8">
+    <section id="contact" className="py-12 sm:py-16">
+      <div className="mb-6">
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground font-sans flex items-center gap-2.5">
-          <Mail className="h-6 w-6 text-foreground/80" />
+          <Mail className="h-5 w-5 text-foreground/80" />
           Get in Touch
         </h2>
         <p className="text-xs sm:text-sm font-mono text-muted-foreground mt-1">
-          // open for backend, full-stack & software engineering opportunities
+          // open for SDE, backend &amp; application security roles
         </p>
       </div>
 
-      <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 mb-12 shadow-sm">
-        <p className="text-sm sm:text-base text-muted-foreground mb-4">
+      <div className="mb-10">
+        <p className="text-sm sm:text-base text-muted-foreground mb-4 leading-relaxed">
           Whether you have a question about security automation, want to discuss systems architecture, or have an engineering role to discuss—drop me a line.
         </p>
 
-        {/* Big Editorial Email Row (Krishna Gupta style) */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 border-y border-border/50 my-6">
+        {/* Editorial Email Row */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 border-y border-border/60 my-5">
           <a
             href={`mailto:${personalInfo.email}`}
-            className="font-serif text-lg sm:text-3xl lg:text-4xl font-normal text-foreground hover:opacity-80 transition-opacity tracking-tight break-all"
+            className="font-serif text-lg sm:text-3xl font-normal text-foreground hover:opacity-80 transition-opacity tracking-tight break-all"
           >
             {personalInfo.email}
           </a>
 
           <button
+            type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-border bg-background hover:bg-secondary text-xs font-mono text-foreground transition-all duration-200 active:scale-95 shrink-0 self-start sm:self-auto"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-border/80 hover:bg-secondary text-xs font-mono text-foreground transition-colors shrink-0 self-start sm:self-auto cursor-pointer"
             title="Copy email to clipboard"
           >
             {copied ? (
@@ -60,16 +61,16 @@ export default function Contact() {
           </button>
         </div>
 
-        {/* Social and Quick Actions */}
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        {/* Minimal Social Links */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-muted-foreground">
           <a
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border/60 hover:border-foreground/40 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
           >
             <Github className="h-3.5 w-3.5" />
-            github.com/h-adarsh
+            <span>github.com/h-adarsh</span>
             <ArrowUpRight className="h-3 w-3 opacity-60" />
           </a>
 
@@ -77,35 +78,46 @@ export default function Contact() {
             href={personalInfo.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border/60 hover:border-foreground/40 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
           >
             <Linkedin className="h-3.5 w-3.5" />
-            linkedin.com/in/h-adarsh
+            <span>linkedin.com/in/h-adarsh</span>
             <ArrowUpRight className="h-3 w-3 opacity-60" />
           </a>
 
           <a
-            href={`tel:${personalInfo.phone.replace(/\s+/g, "")}`}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border/60 hover:border-foreground/40 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
+            href={personalInfo.x}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
           >
-            <Phone className="h-3.5 w-3.5" />
-            {personalInfo.phone}
+            <span>x.com/adarsh02_</span>
+            <ArrowUpRight className="h-3 w-3 opacity-60" />
+          </a>
+
+          <a
+            href={personalInfo.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+          >
+            <span>leetcode.com/u/h-adarsh</span>
+            <ArrowUpRight className="h-3 w-3 opacity-60" />
           </a>
 
           <a
             href={personalInfo.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border/60 hover:border-foreground/40 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
           >
             <FileText className="h-3.5 w-3.5" />
-            Resume
-            <ArrowUpRight className="h-3 w-3 opacity-60" />
+            <span>Resume PDF</span>
           </a>
         </div>
       </div>
 
-      {/* Interactive "maybe I'll use this someday" Pile & Krishna Gupta style Colophon */}
+      {/* Interactive Pile & Colophon */}
       <InteractivePile />
     </section>
   );

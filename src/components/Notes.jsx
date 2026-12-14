@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ArrowUpRight, PenLine } from "lucide-react";
-import { writings } from "@/data/portfolioData";
+import { writings, profilesAndOutput } from "@/data/portfolioData";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 export default function Notes() {
@@ -51,6 +51,40 @@ export default function Notes() {
             </p>
           </article>
         ))}
+      </div>
+
+      {/* Profiles & Continuous Output */}
+      <div className="pt-8 mt-6 border-t border-border/60">
+        <h3 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-4">
+          Profiles &amp; Continuous Output
+        </h3>
+        <div className="divide-y divide-border/50">
+          {profilesAndOutput.map((item) => (
+            <div
+              key={item.title}
+              className="py-2.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-6 text-xs sm:text-sm"
+            >
+              {item.url ? (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-foreground hover:underline underline-offset-4 inline-flex items-center gap-1 shrink-0"
+                >
+                  <span>{item.title}</span>
+                  <ArrowUpRight className="h-3 w-3 opacity-60" />
+                </a>
+              ) : (
+                <span className="font-semibold text-foreground shrink-0">
+                  {item.title}
+                </span>
+              )}
+              <span className="text-muted-foreground sm:text-right">
+                {item.description}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Reader Dialog */}

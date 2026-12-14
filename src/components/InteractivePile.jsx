@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { PILE_ITEMS } from "@/data/pileItems";
 import { playSound } from "@/lib/sound";
+import { navigate } from "@/lib/router";
 
 // Default curated layout on the desk ledge matching Krishna Gupta's composition
 const DEFAULT_LAYOUT = {
@@ -162,7 +163,11 @@ export default function InteractivePile() {
           {greeting}
         </h3>
         <a
-          href="#notes"
+          href="/human"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate("/human");
+          }}
           className="text-xs sm:text-sm font-sans text-muted-foreground hover:text-foreground inline-flex items-center gap-1 group transition-colors"
         >
           <span>read the human side</span>

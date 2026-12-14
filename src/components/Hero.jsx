@@ -16,16 +16,15 @@ export default function Hero() {
   };
 
   return (
-    <section id="about" className="pt-10 sm:pt-16 pb-12 sm:pb-16 border-b border-border/50">
+    <section id="about" className="pt-10 sm:pt-16 pb-12 sm:pb-14 border-b border-border/60">
       {/* Top Profile */}
-      <div className="mb-8">
+      <div className="mb-7">
         <div className="flex items-start gap-4 sm:gap-6 min-w-0 w-full">
-          {/* Avatar Container: anchored at top, micro-offset to align with font cap-height */}
-          <div className="relative group shrink-0 w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 mt-0.5 sm:mt-1">
+          <div className="relative group shrink-0 w-20 h-20 sm:w-24 sm:h-24 mt-0.5 sm:mt-1">
             <img
               src="/adarshpp.jpg"
               alt={personalInfo.name}
-              className="w-full h-full rounded-full object-cover border border-border/80 shadow-sm aspect-square shrink-0 group-hover:scale-105 transition-transform duration-300 select-none"
+              className="w-full h-full rounded-full object-cover border border-border/80 aspect-square shrink-0 transition-transform duration-300 group-hover:scale-105 select-none"
               loading="eager"
             />
           </div>
@@ -34,35 +33,29 @@ export default function Hero() {
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-sans truncate leading-tight">
               {personalInfo.name}
             </h1>
-            <p className="text-xs sm:text-sm font-mono text-muted-foreground mt-1.5 sm:mt-2 leading-normal">
+            <p className="text-xs sm:text-sm font-mono text-muted-foreground mt-1.5 leading-normal">
               {personalInfo.role}
             </p>
-            <p className="text-xs sm:text-sm text-muted-foreground/80 mt-2 flex items-center gap-1.5">
-              <span>📍</span>
+            <p className="text-xs sm:text-sm text-muted-foreground/80 mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
               <span>{personalInfo.location}</span>
+              {personalInfo.status && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{personalInfo.status.text}</span>
+                </>
+              )}
             </p>
-            {personalInfo.status && (
-              <p className="text-xs sm:text-sm text-muted-foreground/80 mt-1.5 flex items-center gap-1.5">
-                <span>💼</span>
-                <span>{personalInfo.status.text}</span>
-              </p>
-            )}
           </div>
         </div>
       </div>
 
-      {/* Main Narrative */}
-      <div className="space-y-4 text-base sm:text-lg text-foreground/90 leading-relaxed font-sans mb-8">
-        <p>
-          Hi, I&apos;m Adarsh. I build software that connects application security, robust backend infrastructure, and modern AI. I&apos;m drawn to first-principles thinking, clean abstractions, and systems that hold up reliably under pressure.
-        </p>
-        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-          To counterbalance the intensity of screen time, I&apos;m an avid runner and committed to physical fitness. Whether it&apos;s pushing through an early morning run or lifting, staying physically challenged fuels the clarity, discipline, and endurance I bring back to the craft of engineering.
-        </p>
+      {/* Main Narrative (focused above the fold) */}
+      <div className="text-base sm:text-lg text-foreground/90 leading-relaxed font-sans mb-7">
+        <p>{personalInfo.bio[0]}</p>
       </div>
 
       {/* Action Buttons Row */}
-      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 mb-8">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 mb-7">
         <Button
           href={personalInfo.resumeUrl}
           target="_blank"
@@ -114,17 +107,41 @@ export default function Hero() {
           <span>LinkedIn</span>
           <ArrowUpRight className="h-3 w-3 opacity-60 shrink-0" />
         </Button>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          href={personalInfo.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="gap-1 font-mono text-xs h-9 text-muted-foreground hover:text-foreground w-full sm:w-auto justify-center px-3 sm:px-3.5"
+        >
+          <span>X</span>
+          <ArrowUpRight className="h-3 w-3 opacity-60 shrink-0" />
+        </Button>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          href={personalInfo.leetcode}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="gap-1 font-mono text-xs h-9 text-muted-foreground hover:text-foreground w-full sm:w-auto justify-center px-3 sm:px-3.5"
+        >
+          <span>LeetCode</span>
+          <ArrowUpRight className="h-3 w-3 opacity-60 shrink-0" />
+        </Button>
       </div>
 
-      {/* Philosophy Quote Pill */}
-      <div className="p-4 sm:p-5 rounded-xl border border-border/60 bg-muted/20">
-        <p className="font-serif italic text-base sm:text-lg text-foreground/90 leading-relaxed">
+      {/* Minimal Editorial Quote */}
+      <blockquote className="pl-4 border-l-2 border-border text-sm sm:text-base text-muted-foreground">
+        <p className="font-serif italic text-foreground/85 leading-relaxed">
           “{personalInfo.quote.text}”
         </p>
-        <p className="text-xs font-mono text-muted-foreground mt-1.5">
+        <footer className="text-xs font-mono text-muted-foreground mt-1">
           — {personalInfo.quote.author}
-        </p>
-      </div>
+        </footer>
+      </blockquote>
     </section>
   );
 }
