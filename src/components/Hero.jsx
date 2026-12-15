@@ -1,147 +1,139 @@
-import React, { useState } from "react";
-import { ArrowUpRight, Copy, Check, Download, Github, Linkedin } from "lucide-react";
+import React, { useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { Check, Copy, Download } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
-import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Hero() {
   const [copied, setCopied] = useState(false);
   const { showToast } = useToast();
+  const containerRef = useRef(null);
+  const imageWrapRef = useRef(null);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
     setCopied(true);
-    showToast?.("Email copied to clipboard!");
+    showToast?.("Email copied to clipboard");
     setTimeout(() => setCopied(false), 2000);
   };
 
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        if (!imageWrapRef.current) return;
+        gsap.fromTo(
+          imageWrapRef.current,
+          { scale: 0.86, opacity: 0.85 },
+          {
+            scale: 1,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: imageWrapRef.current,
+              start: "top 90%",
+              end: "center center",
+              scrub: true,
+            },
+          }
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: containerRef }
+  );
+
   return (
-    <section id="about" className="pt-10 sm:pt-16 pb-12 sm:pb-14 border-b border-border/60">
-      {/* Top Profile */}
-      <div className="mb-7">
-        <div className="flex items-start gap-4 sm:gap-6 min-w-0 w-full">
-          <div className="relative group shrink-0 w-20 h-20 sm:w-24 sm:h-24 mt-0.5 sm:mt-1">
+    <section
+      id="about"
+      ref={containerRef}
+      className="relative max-w-6xl mx-auto px-4 sm:px-8 pt-20 pb-28 md:pt-28 md:pb-40 border-b border-border/50"
+    >
+      {/* Subtle radial ambient glow */}
+      <div
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[320px] rounded-full bg-foreground/[0.03] blur-3xl -z-10"
+        aria-hidden="true"
+      />
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        {/* Editorial Split Left: Wide H1 (2-3 lines max) + Bio + 2 High-Contrast CTAs */}
+        <div className="lg:col-span-7 min-w-0">
+          <p className="text-xs sm:text-sm font-mono text-muted-foreground tracking-wide mb-5">
+            {personalInfo.role}
+          </p>
+
+          <h1 className="max-w-5xl text-[clamp(2.5rem,4.8vw,4.5rem)] font-bold tracking-tight text-foreground leading-[1.06] mb-6">
+            Architecting secure backends and autonomous AI.
+          </h1>
+
+          <p className="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed mb-10">
+            {personalInfo.bio[0]}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={personalInfo.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-foreground text-background font-mono text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity"
+            >
+              <Download className="h-4 w-4 shrink-0" />
+              <span>Resume PDF</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full border border-border bg-background text-foreground font-mono text-xs sm:text-sm font-medium hover:bg-secondary transition-colors cursor-pointer"
+            >
+              {copied ? (
+                <Check className="h-4 w-4 text-emerald-500 shrink-0" />
+              ) : (
+                <Copy className="h-4 w-4 text-muted-foreground shrink-0" />
+              )}
+              <span>{copied ? "Email Copied" : "Copy Email"}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Editorial Split Right: Atmospheric Visual Frame */}
+        <div className="lg:col-span-5">
+          <div
+            ref={imageWrapRef}
+            className="group relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border/60 bg-muted/20"
+          >
             <img
-              src="/adarshpp.jpg"
-              alt={personalInfo.name}
-              className="w-full h-full rounded-full object-cover border border-border/80 aspect-square shrink-0 transition-transform duration-300 group-hover:scale-105 select-none"
+              src="https://picsum.photos/seed/cybersecurity-architecture/1920/1080"
+              alt="Systems architecture visual"
+              className="w-full h-full object-cover grayscale contrast-125 opacity-90 mix-blend-luminosity group-hover:scale-105 transition-transform duration-700 ease-out"
               loading="eager"
             />
-          </div>
-
-          <div className="min-w-0 flex-1">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-sans truncate leading-tight">
-              {personalInfo.name}
-            </h1>
-            <p className="text-xs sm:text-sm font-mono text-muted-foreground mt-1.5 leading-normal">
-              {personalInfo.role}
-            </p>
-            <p className="text-xs sm:text-sm text-muted-foreground/80 mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-              <span>{personalInfo.location}</span>
-              {personalInfo.status && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>{personalInfo.status.text}</span>
-                </>
-              )}
-            </p>
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent pointer-events-none"
+              aria-hidden="true"
+            />
+            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+              <div>
+                <p className="text-sm font-semibold text-foreground">
+                  {personalInfo.name}
+                </p>
+                <p className="text-xs font-mono text-muted-foreground">
+                  {personalInfo.location}
+                </p>
+              </div>
+              <img
+                src="/adarshpp.jpg"
+                alt={personalInfo.name}
+                className="w-12 h-12 rounded-full object-cover border border-border/80 shrink-0"
+              />
+            </div>
           </div>
         </div>
       </div>
-
-      {/* Main Narrative (focused above the fold) */}
-      <div className="text-base sm:text-lg text-foreground/90 leading-relaxed font-sans mb-7">
-        <p>{personalInfo.bio[0]}</p>
-      </div>
-
-      {/* Action Buttons Row */}
-      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 mb-7">
-        <Button
-          href={personalInfo.resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          size="sm"
-          className="gap-2 font-mono text-xs h-9 w-full sm:w-auto px-3 sm:px-3.5"
-        >
-          <Download className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate">Resume PDF</span>
-        </Button>
-
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={handleCopyEmail}
-          className="gap-2 font-mono text-xs h-9 w-full sm:w-auto px-3 sm:px-3.5"
-          title="Click to copy email address"
-        >
-          {copied ? (
-            <Check className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
-          ) : (
-            <Copy className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-          )}
-          <span className="truncate">{copied ? "Copied!" : "Copy Email"}</span>
-        </Button>
-
-        <Button
-          variant="ghost"
-          size="sm"
-          href={personalInfo.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="gap-1.5 font-mono text-xs h-9 text-muted-foreground hover:text-foreground w-full sm:w-auto justify-center px-3 sm:px-3.5"
-        >
-          <Github className="h-3.5 w-3.5 shrink-0" />
-          <span>GitHub</span>
-          <ArrowUpRight className="h-3 w-3 opacity-60 shrink-0" />
-        </Button>
-
-        <Button
-          variant="ghost"
-          size="sm"
-          href={personalInfo.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="gap-1.5 font-mono text-xs h-9 text-muted-foreground hover:text-foreground w-full sm:w-auto justify-center px-3 sm:px-3.5"
-        >
-          <Linkedin className="h-3.5 w-3.5 shrink-0" />
-          <span>LinkedIn</span>
-          <ArrowUpRight className="h-3 w-3 opacity-60 shrink-0" />
-        </Button>
-
-        <Button
-          variant="ghost"
-          size="sm"
-          href={personalInfo.x}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="gap-1 font-mono text-xs h-9 text-muted-foreground hover:text-foreground w-full sm:w-auto justify-center px-3 sm:px-3.5"
-        >
-          <span>X</span>
-          <ArrowUpRight className="h-3 w-3 opacity-60 shrink-0" />
-        </Button>
-
-        <Button
-          variant="ghost"
-          size="sm"
-          href={personalInfo.leetcode}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="gap-1 font-mono text-xs h-9 text-muted-foreground hover:text-foreground w-full sm:w-auto justify-center px-3 sm:px-3.5"
-        >
-          <span>LeetCode</span>
-          <ArrowUpRight className="h-3 w-3 opacity-60 shrink-0" />
-        </Button>
-      </div>
-
-      {/* Minimal Editorial Quote */}
-      <blockquote className="pl-4 border-l-2 border-border text-sm sm:text-base text-muted-foreground">
-        <p className="font-serif italic text-foreground/85 leading-relaxed">
-          “{personalInfo.quote.text}”
-        </p>
-        <footer className="text-xs font-mono text-muted-foreground mt-1">
-          — {personalInfo.quote.author}
-        </footer>
-      </blockquote>
     </section>
   );
 }

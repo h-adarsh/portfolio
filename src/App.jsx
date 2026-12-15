@@ -1,8 +1,8 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import BentoShowcase from "@/components/BentoShowcase";
 import Experience from "@/components/Experience";
-import Flagship from "@/components/Flagship";
 import Education from "@/components/Education";
 import Projects from "@/components/Projects";
 import Kit from "@/components/Kit";
@@ -22,12 +22,10 @@ export default function App() {
 
   return (
     <ToastProvider>
-      <div className="min-h-screen w-full bg-background text-foreground antialiased selection:bg-foreground selection:text-background font-sans overflow-x-hidden">
-        {/* Navigation */}
+      <div className="min-h-screen w-full bg-background text-foreground antialiased selection:bg-foreground selection:text-background font-sans">
         <Navbar />
 
-        {/* Main Content Container (Max width 3xl for clean reading flow) */}
-        <main className="max-w-3xl mx-auto px-4 sm:px-6 w-full min-w-0">
+        <main className="overflow-x-hidden w-full max-w-full">
           {projectMatch ? (
             <ProjectCaseStudy key={projectMatch[1]} slug={projectMatch[1]} />
           ) : isHumanPage ? (
@@ -35,8 +33,8 @@ export default function App() {
           ) : (
             <>
               <Hero />
+              <BentoShowcase />
               <Experience />
-              <Flagship />
               <Projects />
               <Kit />
               <Notes />

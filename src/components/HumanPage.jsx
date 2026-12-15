@@ -5,7 +5,7 @@ import { navigate } from "@/lib/router";
 
 export default function HumanPage() {
   return (
-    <article className="py-10 sm:py-16">
+    <article className="max-w-4xl mx-auto px-4 sm:px-8 py-14 sm:py-24">
       <a
         href="/"
         onClick={(e) => {
@@ -20,7 +20,7 @@ export default function HumanPage() {
 
       <header className="pb-6 border-b border-border/60 mb-8">
         <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">
-          // The Human Side
+          The Human Side
         </p>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
           Away from the terminal

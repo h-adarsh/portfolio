@@ -1,33 +1,82 @@
-import React, { useState } from "react";
-import { Award, ArrowRight, Download, ExternalLink, Briefcase } from "lucide-react";
+import React, { useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { Award, ArrowRight, Download, ExternalLink } from "lucide-react";
 import { experiences } from "@/data/portfolioData";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { FormattedText } from "@/lib/formatText";
 import { navigate } from "@/lib/router";
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const SCRUB_STATEMENT =
+  "First-principles engineering means eliminating manual toil, isolating untrusted execution, and shipping systems that hold up under real enterprise pressure.";
+
 export default function Experience() {
   const [showCertificate, setShowCertificate] = useState(false);
+  const sectionRef = useRef(null);
+  const scrubRef = useRef(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const words = scrubRef.current?.querySelectorAll(".scrub-word");
+        if (!words || words.length === 0) return;
+
+        gsap.fromTo(
+          words,
+          { opacity: 0.1 },
+          {
+            opacity: 1,
+            stagger: 0.08,
+            ease: "none",
+            scrollTrigger: {
+              trigger: scrubRef.current,
+              start: "top 85%",
+              end: "bottom 45%",
+              scrub: true,
+            },
+          }
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
 
   return (
-    <section id="work" className="py-12 sm:py-16 border-b border-border/60">
-      <div className="mb-8">
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground font-sans flex items-center gap-2.5">
-          <Briefcase className="h-5 w-5 text-foreground/80" />
+    <section
+      id="work"
+      ref={sectionRef}
+      className="max-w-6xl mx-auto px-4 sm:px-8 py-28 md:py-40 border-b border-border/50"
+    >
+      {/* Scrubbing Text Reveal Statement */}
+      <p
+        ref={scrubRef}
+        className="max-w-4xl text-2xl sm:text-4xl font-semibold tracking-tight text-foreground leading-[1.2] mb-16 md:mb-24"
+      >
+        {SCRUB_STATEMENT.split(" ").map((word, idx) => (
+          <span key={idx} className="scrub-word inline-block mr-[0.28em]">
+            {word}
+          </span>
+        ))}
+      </p>
+
+      <div className="mb-10">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-sans">
           Work Experience
         </h2>
-        <p className="text-xs sm:text-sm font-mono text-muted-foreground mt-1">
-          // enterprise security engineering & production systems
-        </p>
       </div>
 
       <div className="divide-y divide-border/60">
         {experiences.map((exp, idx) => (
           <div key={exp.company + idx} className="py-2 first:pt-0 last:pb-0">
-            {/* Header row */}
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
               <div>
-                <h3 className="text-base sm:text-lg font-semibold text-foreground">
+                <h3 className="text-lg sm:text-xl font-semibold text-foreground">
                   {exp.role}
                 </h3>
                 <p className="text-sm text-muted-foreground mt-0.5">
@@ -43,7 +92,7 @@ export default function Experience() {
                     <button
                       type="button"
                       onClick={() => setShowCertificate(true)}
-                      className="inline-flex items-center gap-1 text-foreground/80 hover:text-foreground hover:underline decoration-1 underline-offset-4 cursor-pointer"
+                      className="inline-flex items-center gap-1 text-foreground/85 hover:text-foreground hover:underline decoration-1 underline-offset-4 cursor-pointer"
                       title="View official completion certificate"
                     >
                       <Award className="h-3 w-3 text-amber-500" />
@@ -55,8 +104,7 @@ export default function Experience() {
               </div>
             </div>
 
-            {/* Deliverables */}
-            <div className="divide-y divide-border/50 border-t border-border/50 mb-4">
+            <div className="divide-y divide-border/50 border-t border-border/50 mb-6">
               {exp.achievements.map((item) => (
                 <a
                   key={item.title}
@@ -65,9 +113,9 @@ export default function Experience() {
                     e.preventDefault();
                     navigate(`/projects/${item.slug}`);
                   }}
-                  className="block py-3.5 text-xs sm:text-sm leading-relaxed group cursor-pointer"
+                  className="block py-5 text-sm leading-relaxed group cursor-pointer"
                 >
-                  <div className="flex items-baseline justify-between gap-2 mb-1">
+                  <div className="flex items-baseline justify-between gap-3 mb-1.5">
                     <span className="font-semibold text-foreground font-mono group-hover:underline decoration-1 underline-offset-4">
                       {item.title}
                     </span>
@@ -76,14 +124,13 @@ export default function Experience() {
                       <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </div>
-                  <p className="text-muted-foreground">
+                  <p className="text-muted-foreground max-w-4xl">
                     <FormattedText text={item.description} />
                   </p>
                 </a>
               ))}
             </div>
 
-            {/* Middot-separated tech stack */}
             <p className="text-xs font-mono text-muted-foreground/90 pt-1">
               {exp.tech.join(" · ")}
             </p>

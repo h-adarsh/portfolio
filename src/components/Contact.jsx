@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Copy, Check, ArrowUpRight, Github, Linkedin, FileText, Mail } from "lucide-react";
+import { Copy, Check, ArrowUpRight, Github, Linkedin, FileText } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 import { useToast } from "@/components/ui/toast";
 import InteractivePile from "@/components/InteractivePile";
@@ -11,32 +11,28 @@ export default function Contact() {
   const handleCopy = () => {
     navigator.clipboard.writeText(personalInfo.email);
     setCopied(true);
-    showToast?.("Email copied to clipboard!");
+    showToast?.("Email copied to clipboard");
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <section id="contact" className="py-12 sm:py-16">
-      <div className="mb-6">
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground font-sans flex items-center gap-2.5">
-          <Mail className="h-5 w-5 text-foreground/80" />
-          Get in Touch
+    <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-8 py-28 md:py-36">
+      <div className="mb-8">
+        <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-foreground font-sans">
+          Let&apos;s build something resilient.
         </h2>
-        <p className="text-xs sm:text-sm font-mono text-muted-foreground mt-1">
-          // open for SDE, backend &amp; application security roles
-        </p>
       </div>
 
-      <div className="mb-10">
-        <p className="text-sm sm:text-base text-muted-foreground mb-4 leading-relaxed">
-          Whether you have a question about security automation, want to discuss systems architecture, or have an engineering role to discuss—drop me a line.
+      <div className="mb-14">
+        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mb-6 leading-relaxed">
+          Whether you have a question about security automation, want to discuss systems architecture, or have an SDE, Backend, or AppSec engineering role to discuss—drop me a line.
         </p>
 
-        {/* Editorial Email Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 border-y border-border/60 my-5">
+        {/* High-Contrast Editorial Email Row */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-6 border-y border-border/60 my-6">
           <a
             href={`mailto:${personalInfo.email}`}
-            className="font-serif text-lg sm:text-3xl font-normal text-foreground hover:opacity-80 transition-opacity tracking-tight break-all"
+            className="font-serif text-xl sm:text-3xl md:text-4xl font-normal text-foreground hover:opacity-80 transition-opacity tracking-tight break-all"
           >
             {personalInfo.email}
           </a>
@@ -44,25 +40,25 @@ export default function Contact() {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-border/80 hover:bg-secondary text-xs font-mono text-foreground transition-colors shrink-0 self-start sm:self-auto cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-foreground text-background text-xs font-mono font-medium hover:opacity-90 transition-opacity shrink-0 self-start sm:self-auto cursor-pointer"
             title="Copy email to clipboard"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-500" />
-                <span className="text-emerald-500 font-semibold">copied</span>
+                <Check className="h-3.5 w-3.5 shrink-0" />
+                <span>Copied</span>
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5 text-muted-foreground" />
-                <span>copy email</span>
+                <Copy className="h-3.5 w-3.5 shrink-0" />
+                <span>Copy Email</span>
               </>
             )}
           </button>
         </div>
 
-        {/* Minimal Social Links */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-muted-foreground">
+        {/* Clean Social & Profile Links */}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-mono text-muted-foreground">
           <a
             href={personalInfo.github}
             target="_blank"

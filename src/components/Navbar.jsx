@@ -10,9 +10,9 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!isHome) return;
-    const sections = ["about", "work", "flagship", "projects", "kit", "notes", "education", "contact"];
+    const sections = ["about", "showcase", "work", "projects", "kit", "notes", "education", "contact"];
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 140;
+      const scrollPos = window.scrollY + 160;
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
@@ -43,42 +43,40 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-background/85 border-b border-border/50 transition-colors">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 sm:gap-6">
-        {/* Brand logo */}
+    <header className="sticky top-4 z-40 w-full px-4 sm:px-6 pointer-events-none">
+      <div className="max-w-5xl mx-auto h-12 px-4 sm:px-5 rounded-full border border-border/70 bg-background/75 backdrop-blur-xl shadow-sm flex items-center justify-between gap-3 sm:gap-6 pointer-events-auto transition-colors">
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             navigate("/");
           }}
-          className="font-mono text-sm sm:text-base font-semibold tracking-tight text-foreground hover:opacity-70 transition-opacity flex items-center shrink-0 mr-2 sm:mr-4"
+          className="font-mono text-xs sm:text-sm font-semibold tracking-tight text-foreground hover:opacity-70 transition-opacity flex items-center shrink-0"
           aria-label="Back to home"
         >
           <span className="text-muted-foreground">/</span>
           <span>{personalInfo.monogram.replace(/^\//, "")}</span>
         </a>
 
-        {/* Navigation Links & Theme Toggle */}
         <div className="flex items-center gap-1 sm:gap-2 min-w-0 justify-end flex-1">
-          <nav className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium overflow-x-auto no-scrollbar py-1 overscroll-x-contain touch-pan-x">
+          <nav className="flex items-center gap-1 text-xs font-medium overflow-x-auto no-scrollbar py-1 overscroll-x-contain touch-pan-x">
             {[
               { id: "about", label: "about" },
+              { id: "showcase", label: "bento" },
               { id: "work", label: "work" },
               { id: "projects", label: "projects" },
               { id: "kit", label: "kit" },
               { id: "notes", label: "notes" },
-              { id: "education", label: "education" },
               { id: "contact", label: "contact" },
             ].map((item) => (
               <a
                 key={item.id}
                 href={`/#${item.id}`}
                 onClick={(e) => handleNavClick(e, item.id)}
-                className={`px-2 py-1 rounded-md transition-colors whitespace-nowrap shrink-0 text-xs sm:text-sm ${
+                className={`px-2.5 py-1 rounded-full transition-colors whitespace-nowrap shrink-0 text-xs ${
                   isHome && activeSection === item.id
-                    ? "text-foreground font-semibold bg-secondary/80"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
+                    ? "text-background bg-foreground font-medium"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
                 }`}
               >
                 {item.label}
@@ -88,7 +86,6 @@ export default function Navbar() {
 
           <span className="w-px h-4 bg-border mx-1 shrink-0" aria-hidden="true" />
 
-          {/* Theme Toggle Button */}
           <ThemeToggle />
         </div>
       </div>

@@ -1,21 +1,106 @@
 import React, { useState } from "react";
-import { ArrowUpRight, PenLine } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { writings, profilesAndOutput } from "@/data/portfolioData";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
+const PERSPECTIVES = [
+  {
+    quote:
+      "Cutting manual WAF compliance across 170+ domains from 4 hours to under an hour proved that reliable browser automation is as much about idempotency and audit trails as it is about selectors.",
+    author: "Adarsh Singh",
+    context: "InfoSec Automation @ Titan Company Ltd",
+    avatar: "/adarshpp.jpg",
+  },
+  {
+    quote:
+      "Routing AI coding execution inside network-disabled Docker containers with a secondary diff-audit agent keeps human-in-the-loop verification non-negotiable.",
+    author: "Engineering Principle",
+    context: "Adarshclaw Security Architecture",
+    avatar: "https://picsum.photos/seed/security-engineer/400/400",
+  },
+  {
+    quote:
+      "Deterministic scoring paired with ephemeral AES-256-GCM tokens and sub-5-second OAuth revocation means users never trade privacy for AI insight.",
+    author: "Engineering Principle",
+    context: "YouTube Roast & Edge Systems",
+    avatar: "https://picsum.photos/seed/systems-architect/400/400",
+  },
+];
+
 export default function Notes() {
   const [selectedArticle, setSelectedArticle] = useState(null);
+  const [carouselIdx, setCarouselIdx] = useState(0);
+
+  const currentPerspective = PERSPECTIVES[carouselIdx];
+  const prevSlide = () =>
+    setCarouselIdx((i) => (i - 1 + PERSPECTIVES.length) % PERSPECTIVES.length);
+  const nextSlide = () =>
+    setCarouselIdx((i) => (i + 1) % PERSPECTIVES.length);
 
   return (
-    <section id="notes" className="py-12 sm:py-16 border-b border-border/50">
-      <div className="mb-8">
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground font-sans flex items-center gap-2.5">
-          <PenLine className="h-6 w-6 text-foreground/80" />
-          Technical Notes & Writing
+    <section
+      id="notes"
+      className="max-w-6xl mx-auto px-4 sm:px-8 py-28 md:py-40 border-b border-border/50"
+    >
+      {/* Feedback / Perspective Carousel */}
+      <div className="mb-20 pb-16 border-b border-border/50">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="flex items-center -space-x-3 shrink-0">
+            {PERSPECTIVES.map((item, idx) => (
+              <button
+                key={item.context}
+                type="button"
+                onClick={() => setCarouselIdx(idx)}
+                className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 transition-all cursor-pointer ${
+                  idx === carouselIdx
+                    ? "border-foreground scale-110 z-20"
+                    : "border-background opacity-60 hover:opacity-90 z-10"
+                }`}
+                aria-label={`Select perspective ${idx + 1}`}
+              >
+                <img
+                  src={item.avatar}
+                  alt={item.author}
+                  className="w-full h-full object-cover grayscale contrast-125"
+                />
+              </button>
+            ))}
+          </div>
+
+          <div className="flex-1 max-w-3xl">
+            <blockquote className="font-serif italic text-xl sm:text-2xl md:text-3xl text-foreground leading-snug">
+              &ldquo;{currentPerspective.quote}&rdquo;
+            </blockquote>
+            <p className="text-xs font-mono text-muted-foreground mt-3">
+              {currentPerspective.author} · {currentPerspective.context}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={prevSlide}
+              className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-secondary transition-colors cursor-pointer"
+              aria-label="Previous perspective"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={nextSlide}
+              className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-secondary transition-colors cursor-pointer"
+              aria-label="Next perspective"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="mb-10">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-sans">
+          Technical Notes &amp; Writing
         </h2>
-        <p className="text-xs sm:text-sm font-mono text-muted-foreground mt-1">
-          // essays on cloud systems, cryptography & application architecture
-        </p>
       </div>
 
       <div className="divide-y divide-border/60">

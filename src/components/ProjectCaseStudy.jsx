@@ -91,7 +91,7 @@ export default function ProjectCaseStudy({ slug }) {
       : []);
 
   return (
-    <article className="py-10 sm:py-16">
+    <article className="max-w-4xl mx-auto px-4 sm:px-8 py-14 sm:py-24">
       <a
         href={study.backTarget || "/"}
         onClick={(e) => {
@@ -162,11 +162,11 @@ export default function ProjectCaseStudy({ slug }) {
         )}
       </header>
 
-      {/* // OVERVIEW */}
+      {/* Overview */}
       {overviewText && (
         <section className="py-8">
           <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground pb-2 mb-4 border-b border-border dark:border-[#262626]">
-            // OVERVIEW
+            Overview
           </h2>
           <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
             <FormattedText text={overviewText} />
@@ -189,10 +189,10 @@ export default function ProjectCaseStudy({ slug }) {
         </section>
       )}
 
-      {/* // ARCHITECTURE */}
+      {/* Architecture */}
       <section className="py-6">
         <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground pb-2 mb-4 border-b border-border dark:border-[#262626]">
-          // ARCHITECTURE
+          Architecture
         </h2>
         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-5">
           <FormattedText text={study.architectureSummary} />
@@ -227,11 +227,11 @@ export default function ProjectCaseStudy({ slug }) {
         </div>
       </section>
 
-      {/* // ENGINEERING & SECURITY HIGHLIGHTS */}
+      {/* Engineering & Security Highlights */}
       {highlightItems.length > 0 && (
         <section className="py-6">
           <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground pb-2 mb-4 border-b border-border dark:border-[#262626]">
-            // ENGINEERING &amp; SECURITY HIGHLIGHTS
+            Engineering &amp; Security Highlights
           </h2>
           <ul className="space-y-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
             {highlightItems.map((item, idx) => (

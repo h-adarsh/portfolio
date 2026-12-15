@@ -1,25 +1,24 @@
 import React from "react";
 import { techKit, certifications } from "@/data/portfolioData";
-import { Award, ArrowUpRight, Wrench } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export default function Kit() {
   return (
-    <section id="kit" className="py-12 sm:py-16 border-b border-border/60">
-      <div className="mb-8">
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground font-sans flex items-center gap-2.5">
-          <Wrench className="h-5 w-5 text-foreground/80" />
+    <section
+      id="kit"
+      className="max-w-6xl mx-auto px-4 sm:px-8 py-28 md:py-40 border-b border-border/50"
+    >
+      <div className="mb-12">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-sans">
           The Kit &amp; Arsenal
         </h2>
-        <p className="text-xs sm:text-sm font-mono text-muted-foreground mt-1">
-          // languages, frameworks, AI engineering, security &amp; infrastructure
-        </p>
       </div>
 
-      {/* Borderless 2-column / hairline-separated skills layout */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 pb-10 border-b border-border/60">
+      {/* Borderless 2-column skills layout */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-8 pb-12 border-b border-border/60">
         {techKit.map((group) => (
           <div key={group.category}>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-foreground font-semibold mb-1.5">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-foreground font-semibold mb-2">
               {group.category}
             </h3>
             <p className="text-xs sm:text-sm font-mono text-muted-foreground leading-relaxed">
@@ -30,9 +29,8 @@ export default function Kit() {
       </div>
 
       {/* Borderless Certifications List */}
-      <div className="pt-8">
-        <h3 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-4 flex items-center gap-2">
-          <Award className="h-3.5 w-3.5 text-amber-500" />
+      <div className="pt-10">
+        <h3 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-5">
           Industry Certifications &amp; Credentials
         </h3>
 
@@ -43,10 +41,10 @@ export default function Kit() {
               href={cert.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 group"
+              className="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 group"
             >
               <div className="min-w-0">
-                <span className="text-xs sm:text-sm font-medium text-foreground group-hover:underline underline-offset-4">
+                <span className="text-sm font-medium text-foreground group-hover:underline underline-offset-4">
                   {cert.title}
                 </span>
                 <span className="text-xs font-mono text-muted-foreground ml-0 sm:ml-2 block sm:inline">
